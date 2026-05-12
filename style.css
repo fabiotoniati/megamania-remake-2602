@@ -1,0 +1,228 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+:root {
+    --bg-color: #000;
+    --primary-color: #00ff00;
+    --energy-color: #ff0000;
+    --ui-font: 'Press Start 2P', cursive;
+    --vibrant-pink: #ff00ff;
+    --vibrant-cyan: #00ffff;
+    --vibrant-yellow: #ffff00;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: #fff;
+    font-family: var(--ui-font);
+    overflow: hidden;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#game-container {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    background: #000;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+#ui-top {
+    position: absolute;
+    top: 0;
+    width: 100%;
+    max-width: 600px;
+    display: flex;
+    justify-content: space-between;
+    padding: 15px;
+    font-size: 10px;
+    color: var(--vibrant-cyan);
+    z-index: 10;
+    text-shadow: 2px 2px #000;
+}
+
+canvas {
+    max-width: 100%;
+    max-height: 100%;
+    image-rendering: pixelated;
+    background: #000;
+    border: 2px solid #333;
+    display: block;
+    box-shadow: 0 0 20px rgba(0, 255, 255, 0.2);
+}
+
+#ui-bottom {
+    width: 100%;
+    max-width: 600px;
+    padding: 10px 20px;
+    z-index: 10;
+}
+
+#energy-label {
+    font-size: 8px;
+    margin-bottom: 5px;
+    color: var(--vibrant-yellow);
+}
+
+#energy-bar-bg {
+    width: 100%;
+    height: 15px;
+    background: #222;
+    border: 2px solid #fff;
+    position: relative;
+}
+
+#energy-bar-fill {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, #ff0000, #ff8800);
+    transition: width 0.1s linear;
+}
+
+/* Mobile Controls */
+#mobile-controls {
+    position: absolute;
+    bottom: 60px;
+    left: 0;
+    width: 100%;
+    display: none; /* Ativado via JS se for mobile */
+    padding: 0 20px;
+    z-index: 20;
+}
+
+.control-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+}
+
+.d-pad {
+    display: flex;
+    gap: 15px;
+}
+
+.control-btn {
+    width: 60px;
+    height: 60px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-radius: 10px;
+    color: #fff;
+    font-family: var(--ui-font);
+    font-size: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    backdrop-filter: blur(5px);
+}
+
+.control-btn:active {
+    background: rgba(0, 255, 255, 0.3);
+    transform: scale(0.95);
+}
+
+.shoot-btn {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: rgba(255, 0, 0, 0.3);
+    border-color: rgba(255, 0, 0, 0.5);
+    font-size: 12px;
+}
+
+/* Overlay Screen */
+#overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.9);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+    transition: opacity 0.5s;
+    pointer-events: none;
+    opacity: 0;
+}
+
+#overlay.visible {
+    pointer-events: all;
+    opacity: 1;
+}
+
+#overlay-content {
+    text-align: center;
+    padding: 20px;
+}
+
+#overlay-title {
+    font-size: 32px;
+    color: var(--vibrant-pink);
+    margin-bottom: 30px;
+    text-shadow: 4px 4px #440044;
+}
+
+#overlay-message {
+    font-size: 10px;
+    line-height: 1.6;
+    margin-bottom: 40px;
+    color: #fff;
+    animation: blink 1s infinite;
+}
+
+#instructions {
+    font-size: 8px;
+    color: #aaa;
+    margin-bottom: 40px;
+}
+
+#instructions p {
+    margin-bottom: 10px;
+}
+
+#start-button {
+    background: var(--vibrant-cyan);
+    border: none;
+    padding: 15px 30px;
+    font-family: var(--ui-font);
+    font-size: 14px;
+    color: #000;
+    cursor: pointer;
+    box-shadow: 4px 4px #008888;
+}
+
+#start-button:active {
+    transform: translate(2px, 2px);
+    box-shadow: 2px 2px #008888;
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+}
+
+@media (max-width: 600px) {
+    #mobile-controls {
+        display: block;
+    }
+    
+    #game-container {
+        max-height: 100vh;
+        border: none;
+    }
+}

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Megamania Remake - Atari Shmup</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="game-container">
+        <!-- Overlay de UI superior -->
+        <div id="ui-top">
+            <div id="score-container">SCORE: <span id="score">000000</span></div>
+            <div id="level-container">LEVEL: <span id="level">1</span></div>
+            <div id="lives-container">LIVES: <span id="lives">3</span></div>
+        </div>
+
+        <canvas id="gameCanvas"></canvas>
+
+        <!-- Barra de Energia inferior -->
+        <div id="ui-bottom">
+            <div id="energy-label">ENERGY</div>
+            <div id="energy-bar-bg">
+                <div id="energy-bar-fill"></div>
+            </div>
+        </div>
+
+        <!-- Controles Mobile (Visíveis apenas em touch) -->
+        <div id="mobile-controls">
+            <div class="control-row">
+                <div class="d-pad">
+                    <button id="btn-left" class="control-btn">◀</button>
+                    <button id="btn-right" class="control-btn">▶</button>
+                </div>
+                <button id="btn-shoot" class="control-btn shoot-btn">FIRE</button>
+            </div>
+        </div>
+
+        <!-- Tela de Início / Game Over -->
+        <div id="overlay" class="visible">
+            <div id="overlay-content">
+                <h1 id="overlay-title">MEGAMANIA</h1>
+                <p id="overlay-message">PRESSIONE ESPAÇO OU TOQUE PARA INICIAR</p>
+                <div id="instructions">
+                    <p>Desktop: SETAS para mover, ESPAÇO para atirar</p>
+                    <p>Mobile: Use os botões na tela</p>
+                </div>
+                <button id="start-button">START GAME</button>
+            </div>
+        </div>
+    </div>
+    <script src="main.js"></script>
+</body>
+</html>
