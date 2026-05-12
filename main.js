@@ -310,7 +310,16 @@ function setupEvents() {
     bindButton('btn-right', 'right');
     bindButton('btn-shoot', 'shoot');
     
-    startButton.addEventListener('click', startGame);
+    // Start Button (Universal)
+    const handleStart = (e) => {
+        e.preventDefault();
+        initAudio();
+        if (audioCtx) audioCtx.resume();
+        if (!gameState.running) startGame();
+    };
+    startButton.addEventListener('touchstart', handleStart, { passive: false });
+    startButton.addEventListener('click', handleStart);
+    
     window.addEventListener('resize', resizeCanvas);
     resizeCanvas();
 }
